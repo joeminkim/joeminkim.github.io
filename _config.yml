@@ -11,7 +11,7 @@ description: # site description for search engines and link previews (left empty
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: large language models, LLM, machine learning, statistics, data science # add your own keywords or leave empty
+keywords: machine learning, statistics, data science # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.
@@ -134,7 +134,7 @@ bing_site_verification: # out your bing-site-verification ID (Bing Webmaster)
 # -----------------------------------------------------------------------------
 
 blog_name: Minhyuk Kim # blog_name will be displayed in your blog page
-blog_description: What I learn while studying large language models
+blog_description:
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
 

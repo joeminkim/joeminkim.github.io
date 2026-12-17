@@ -40,7 +40,7 @@ layout: post
 title: "Day ${n}: ${title}"
 date: $(TZ=Asia/Seoul date '+%F %T')+0900
 description:
-tags: llm ${type}
+tags: ${type}
 ---
 
 EOF
