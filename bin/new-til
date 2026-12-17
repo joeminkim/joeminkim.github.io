@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# Create a new TIL post from a template in _templates/til/.
+#   bin/new-til concept  "LoRA"
+#   bin/new-til lab      "ONNX conversion"
+#   bin/new-til project  "RAG chatbot"
+#   -> _posts/til/2026-12-17-day5-onnx-conversion.md
+# dayN: posts on the same date share N; a new date gets (largest N) + 1. Date/time are Korea time.
+# Note: Jekyll needs "YYYY-MM-DD-" (hyphen after the date) or the post is silently ignored.
+set -euo pipefail
+
+usage() { echo 'usage: bin/new-til <concept|lab|project> "theme"' >&2; exit 1; }
+[ $# -ge 2 ] || usage
+type=$1; shift
+case "$type" in concept|lab|project) ;; *) usage ;; esac
+theme="$*"
+slug=$(printf '%s' "$theme" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+[ -n "$slug" ] || { echo "theme needs English letters or numbers (used in the file name and URL)" >&2; exit 1; }
+
+root="$(cd "$(dirname "$0")/.." && pwd)"
+dir="$root/_posts/til"
+tpl="$root/_templates/til/$type.md" # edit these files to change the templates
+[ -f "$tpl" ] || { echo "template not found: $tpl" >&2; exit 1; }
+mkdir -p "$dir"
+today=$(TZ=Asia/Seoul date +%F)
+day_numbers() { ls "$dir" | sed -nE "s/^${1}-day([0-9]+)-.*/\1/p" | sort -n; }
+n=$(day_numbers "$today" | tail -1)
+if [ -z "$n" ]; then
+  last=$(day_numbers '[0-9]{4}-[0-9]{2}-[0-9]{2}' | tail -1)
+  n=$(( ${last:-0} + 1 ))
+fi
+
+file="$dir/${today}-day${n}-${slug}.md"
+[ ! -e "$file" ] || { echo "already exists: $file" >&2; exit 1; }
+title=${theme//\"/\\\"} # escape " for YAML
+
+{
+  cat <<EOF
+---
+layout: post
+title: "Day ${n}: ${title}"
+date: $(TZ=Asia/Seoul date '+%F %T')+0900
+description:
+tags: llm ${type}
+---
+
+EOF
+  cat "$tpl"
+} > "$file"
+
+echo "created: $file"
