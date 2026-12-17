@@ -1,2 +1,3 @@
 # joeminkim.github.io
-Joseph's Github Page
+
+Joseph Kim's personal website, built with [al-folio](https://github.com/alshedivat/al-folio).

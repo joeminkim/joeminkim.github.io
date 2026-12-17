@@ -1,0 +1,4 @@
+# Social links shown on the about page (social: true) and navbar (enable_navbar_social).
+# Intentionally left without contact details for now.
+# Options (github_username, linkedin_username, email, ...): https://github.com/george-gca/jekyll-socials
+rss_icon: true # comment this line to hide the RSS icon
